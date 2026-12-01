@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <meta name="description" content="EASySAGE is a clear, modern interface concept for emergency-alert message preparation workflows.">
+  <title>EASySAGE — Alert workflow</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #748198;
+      --line: #e6ebf2;
+      --paper: #ffffff;
+      --canvas: #f4f7fb;
+      --navy: #101b2c;
+      --blue: #4268ef;
+      --blue-soft: #edf1ff;
+      --green: #18866b;
+      --amber: #a66713;
+      --shadow: 0 12px 32px rgba(20, 38, 68, .06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, textarea { font: inherit; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+    aside { background: var(--navy); color: #d7dfed; padding: 27px 18px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 31px; color: white; font-weight: 750; letter-spacing: -.03em; font-size: 19px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: #4568ed; color: white; }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .nav-label { color: #8491a8; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; padding: 0 12px 10px; }
+    nav { display: grid; gap: 5px; }
+    nav a { text-decoration: none; color: #aeb9ca; display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 9px; font-size: 13px; }
+    nav a.active { color: white; background: #202f49; }
+    nav svg { width: 17px; height: 17px; opacity: .9; }
+    .aside-bottom { margin-top: auto; }
+    .aside-note { border: 1px solid #2a3952; border-radius: 12px; padding: 14px; color: #aeb9ca; font-size: 11px; line-height: 1.6; }
+    .aside-note strong { display: block; color: white; font-size: 12px; margin-bottom: 5px; }
+    .profile { border-top: 1px solid #29364b; padding: 17px 5px 0; margin-top: 17px; display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: #dce5ff; background: #33496d; font-weight: 700; }
+    .profile small { display: block; color: #8491a8; margin-top: 3px; }
+    main { min-width: 0; }
+    .topbar { height: 68px; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 38px; }
+    .crumb { font-size: 12px; color: var(--muted); }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+    .demo-pill { background: #fff7e8; color: #926016; border: 1px solid #f3dfb9; border-radius: 99px; padding: 7px 11px; font-size: 11px; font-weight: 650; display: flex; align-items: center; gap: 7px; }
+    .dot { width: 6px; height: 6px; background: #d89c37; border-radius: 50%; }
+    .content { max-width: 1180px; padding: 34px 38px 48px; margin: auto; }
+    .welcome { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
+    h1 { font-size: clamp(24px, 3vw, 31px); letter-spacing: -.045em; margin: 0 0 8px; }
+    .subhead { margin: 0; font-size: 13px; color: var(--muted); }
+    .button { border: 1px solid var(--line); background: white; color: #59677e; border-radius: 9px; padding: 10px 14px; font-size: 12px; font-weight: 650; cursor: not-allowed; display: inline-flex; gap: 8px; align-items: center; }
+    .button svg { width: 15px; height: 15px; }
+    .banner { display: flex; gap: 12px; background: #eef4ff; border: 1px solid #dbe6ff; border-radius: 11px; padding: 13px 15px; margin-bottom: 22px; color: #3e568c; font-size: 12px; line-height: 1.55; }
+    .banner svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
+    .banner strong { color: #243f7e; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 18px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .stat { padding: 17px 19px; display: flex; gap: 13px; align-items: center; }
+    .stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
+    .stat-icon.green { background: #e9f7f2; color: var(--green); }
+    .stat-icon.amber { background: #fff4e5; color: var(--amber); }
+    .stat-icon svg { width: 19px; height: 19px; }
+    .stat-label { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+    .stat-value { font-size: 14px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 18px; align-items: start; }
+    .panel-head { padding: 19px 21px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    h2 { font-size: 14px; margin: 0; letter-spacing: -.01em; }
+    .panel-head p { font-size: 11px; color: var(--muted); margin: 5px 0 0; }
+    .step-tag { color: #738099; background: #f5f7fa; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 650; }
+    .form { padding: 19px 21px 21px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 13px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; color: #49566b; font-size: 11px; font-weight: 650; margin-bottom: 7px; }
+    input, textarea { width: 100%; color: #68758a; background: #f9fafc; border: 1px solid #e6eaf0; border-radius: 7px; padding: 10px 11px; font-size: 12px; }
+    input[readonly], textarea[readonly] { cursor: default; }
+    textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+    .hint { font-weight: 400; color: #929daf; margin-left: 4px; }
+    .preset { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip { font-size: 10px; border: 1px solid #e6eaf0; border-radius: 6px; color: #69768a; background: white; padding: 6px 8px; }
+    .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 17px; margin-top: 18px; }
+    .form-actions span { color: var(--muted); font-size: 10px; }
+    .primary { color: white; background: #a8b5d8; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 11px; font-weight: 700; }
+    .sequence { padding: 19px 20px; }
+    .sequence-intro { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 0 0 16px; }
+    .sequence-item { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #edf0f5; }
+    .sequence-item:last-of-type { border-bottom: 0; }
+    .sequence-icon { width: 27px; height: 27px; border-radius: 8px; display: grid; place-items: center; background: #f0f3ff; color: #536fe0; font-size: 11px; font-weight: 750; }
+    .sequence-icon.silence { background: #f1f3f6; color: #8994a5; }
+    .sequence-icon.voice { background: #eaf7f2; color: #23876e; }
+    .sequence-title { font-size: 11px; font-weight: 650; }
+    .sequence-desc { color: #929daf; font-size: 10px; margin-top: 3px; }
+    .sequence-count { color: #778398; font-size: 10px; }
+    .wave { height: 36px; margin: 13px 0 16px; border-radius: 7px; overflow: hidden; background: #f6f8fc; display: flex; align-items: center; justify-content: center; gap: 3px; }
+    .wave i { display: block; width: 2px; background: #8195ee; border-radius: 2px; height: var(--h); opacity: .75; }
+    .sequence-foot { border-top: 1px solid var(--line); padding-top: 13px; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    .sequence-foot strong { color: var(--ink); }
+    .disclaimer { margin-top: 18px; text-align: center; color: #98a2b1; font-size: 10px; line-height: 1.6; }
+    @media (max-width: 900px) { .shell { grid-template-columns: 70px minmax(0,1fr); } aside { padding: 23px 10px; align-items: center; } .brand { padding: 0 0 29px; } .brand-name, .nav-label, nav a span, .aside-bottom { display: none; } nav { width: 100%; } nav a { justify-content: center; padding: 12px 8px; } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .shell { display: block; } aside { display: none; } .topbar { height: 58px; padding: 0 18px; } .content { padding: 25px 16px 35px; } .welcome { flex-direction: column; } .stats { grid-template-columns: 1fr; gap: 9px; } .stat { padding: 13px 15px; } .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .panel-head { padding: 16px; } .form, .sequence { padding: 16px; } .demo-pill { font-size: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h2l1.2-3 2 6 1.2-3H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="brand-name">EASySAGE</span></div>
+      <div class="nav-label">Workspace</div>
+      <nav>
+        <a class="active" href="#workspace" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Overview</span></a>
+        <a href="#message"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7A1.5 1.5 0 0 1 5 5.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg><span>Message setup</span></a>
+        <a href="#sequence"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h3l2-6 4 12 2-6h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audio sequence</span></a>
+        <a href="#about"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>About this demo</span></a>
+      </nav>
+      <div class="aside-bottom"><div class="aside-note"><strong>Demo workspace</strong>This interface is a visual prototype. It does not create or transmit alerts.</div><div class="profile"><div class="avatar">ES</div><div>Local preview<small>Not connected</small></div></div></div>
+    </aside>
+    <main id="workspace">
+      <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<strong>Overview</strong></div><div class="demo-pill"><i class="dot"></i> DEMO MODE</div></header>
+      <div class="content">
+        <div class="welcome"><div><h1>Alert workflow</h1><p class="subhead">A clear workspace for reviewing emergency message components.</p></div><button class="button" type="button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Export unavailable</button></div>
+        <div class="banner" id="about"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><strong>Non-operational prototype.</strong> This page is for interface demonstration only. It does not generate valid SAME headers, alert audio, or broadcast output. Use authorized equipment and procedures for any real emergency alerting.</div></div>
+        <section class="stats" aria-label="Protocol reference">
+          <article class="card stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h3l2-6 4 12 2-6h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="stat-label">SAME mark reference</div><div class="stat-value">2083 Hz · 1.92 ms</div></div></article>
+          <article class="card stat"><div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h4v8H4zm6-3h4v14h-4zm6 5h4v4h-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div><div class="stat-label">SAME space reference</div><div class="stat-value">1563 Hz · 1.92 ms</div></div></article>
+          <article class="card stat"><div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><div class="stat-label">Audio format reference</div><div class="stat-value">44.1 kHz · Stereo PCM</div></div></article>
+        </section>
+        <div class="grid">
+          <section class="card" id="message" aria-labelledby="message-title">
+            <div class="panel-head"><div><h2 id="message-title">Message details</h2><p>Example fields shown for layout preview only.</p></div><span class="step-tag">STEP 01 / 03</span></div>
+            <div class="form"><div class="form-grid">
+              <div class="field"><label for="originator">Originator <span class="hint">example</span></label><input id="originator" type="text" value="Public safety agency" readonly></div>
+              <div class="field"><label for="event">Event category <span class="hint">example</span></label><input id="event" type="text" value="Weather advisory" readonly></div>
+              <div class="field"><label for="area">Target area <span class="hint">example</span></label><input id="area" type="text" value="County / region selection" readonly></div>
+              <div class="field"><label for="duration">Valid until <span class="hint">example</span></label><input id="duration" type="text" value="Date and time (local)" readonly></div>
+              <div class="field full"><label>Reference categories</label><div class="preset"><span class="chip">Originator</span><span class="chip">Event</span><span class="chip">Location</span><span class="chip">Duration</span></div></div>
+              <div class="field full"><label for="announcement">Spoken announcement <span class="hint">sample copy</span></label><textarea id="announcement" readonly>Sample announcement text would appear here in a production interface.</textarea></div>
+            </div><div class="form-actions"><span>Fields are illustrative; no message is encoded.</span><button class="primary" type="button" disabled aria-disabled="true">Continue unavailable</button></div></div>
+          </section>
+          <section class="card" id="sequence" aria-labelledby="sequence-title">
+            <div class="panel-head"><div><h2 id="sequence-title">Sequence overview</h2><p>Illustrative structure, not generated audio.</p></div><span class="step-tag">REFERENCE</span></div>
+            <div class="sequence"><p class="sequence-intro">A visual outline of common message components. Durations and content are not calculated in this demo.</p>
+              <div class="sequence-item"><div class="sequence-icon">S</div><div><div class="sequence-title">SAME header</div><div class="sequence-desc">Mark / space tone reference</div></div><span class="sequence-count">× 3</span></div>
+              <div class="sequence-item"><div class="sequence-icon silence">Ⅱ</div><div><div class="sequence-title">Silence interval</div><div class="sequence-desc">One-second reference</div></div><span class="sequence-count">pause</span></div>
+              <div class="sequence-item"><div class="sequence-icon">≈</div><div><div class="sequence-title">Attention tone</div><div class="sequence-desc">Optional tone stage</div></div><span class="sequence-count">optional</span></div>
+              <div class="sequence-item"><div class="sequence-icon voice">◖</div><div><div class="sequence-title">Voice message</div><div class="sequence-desc">Announcement placeholder</div></div><span class="sequence-count">optional</span></div>
+              <div class="sequence-item"><div class="sequence-icon">E</div><div><div class="sequence-title">End-of-message</div><div class="sequence-desc">SAME EOM reference</div></div><span class="sequence-count">× 3</span></div>
+              <div class="wave" aria-label="Decorative audio waveform; no audio is generated"><i style="--h:8px"></i><i style="--h:17px"></i><i style="--h:11px"></i><i style="--h:24px"></i><i style="--h:14px"></i><i style="--h:29px"></i><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:25px"></i><i style="--h:14px"></i><i style="--h:19px"></i><i style="--h:9px"></i><i style="--h:28px"></i><i style="--h:14px"></i><i style="--h:22px"></i><i style="--h:10px"></i><i style="--h:17px"></i><i style="--h:29px"></i><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:9px"></i><i style="--h:25px"></i><i style="--h:14px"></i><i style="--h:19px"></i><i style="--h:8px"></i><i style="--h:26px"></i><i style="--h:12px"></i><i style="--h:22px"></i><i style="--h:10px"></i><i style="--h:18px"></i><i style="--h:27px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i><i style="--h:25px"></i><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:9px"></i></div>
+              <div class="sequence-foot"><span>Output</span><strong>Disabled in demo</strong></div>
+            </div>
+          </section>
+        </div>
+        <p class="disclaimer">EASySAGE interface concept · For development and visual review only · Not connected to alerting or broadcast systems</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
